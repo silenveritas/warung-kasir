@@ -1,25 +1,25 @@
 # WarungKasir
 
-Kasir berbasis browser untuk pemilik warung: catat penjualan tunai, antrekan pembayaran QRIS, stok barang, dan tutup kas dalam satu aplikasi. Antarmuka tersedia dalam Bahasa Indonesia dan Inggris.
+A browser-based point of sale for small Indonesian shops: record cash sales, queue QRIS payments for verification, manage stock, and close the register in one application. The interface supports English and Indonesian.
 
-![Tampilan kasir WarungKasir dengan menu contoh bawaan](docs/preview.png)
+![WarungKasir register showing the bundled sample menu](docs/preview.png)
 
-*Screenshot aplikasi lokal dengan menu contoh bawaan. Data pada gambar bukan transaksi usaha nyata.*
+*Local application screenshot with the bundled sample menu and Indonesian interface selected. The example data does not represent real business transactions.*
 
-## Fitur
+## Features
 
-- Keranjang belanja, barang dengan nominal khusus, uang diterima, dan perhitungan kembalian.
-- Antrean QRIS yang dipisahkan dari pembayaran terverifikasi.
-- Penjualan satuan dan paket seperti sachet atau renceng, dengan pengurangan stok berdasarkan jumlah unit.
-- Pengelolaan menu, restock, dan perhitungan biaya modal rata-rata tertimbang.
-- Ringkasan penjualan, biaya modal, laba kotor, serta riwayat tutup kas.
-- Pratinjau struk dan pencetakan melalui dialog print browser.
+- Shopping cart, custom-priced items, cash received, and change calculation.
+- A QRIS queue that keeps pending payments separate from verified sales.
+- Individual and bundle pricing, including sachets, hanging strips (renceng), and cartons, with stock deductions based on unit counts.
+- Menu management, restocking, and weighted-average inventory costs.
+- Sales, cost of goods, gross profit, and register-closing history.
+- Receipt previews and printing through the browser's print dialog.
 
-Verifikasi QRIS dilakukan **secara manual oleh kasir** setelah memeriksa pembayaran. Aplikasi belum terhubung ke bank, penyedia QRIS, atau payment gateway.
+QRIS verification is **performed manually by the cashier** after checking the payment. The application is not connected to a bank, QRIS provider, or payment gateway.
 
-## Jalankan lokal
+## Run locally
 
-Gunakan Node.js 22.12+ atau Node.js 24 dan npm.
+Use Node.js 22.12+ or Node.js 24 and npm.
 
 ```sh
 git clone https://github.com/silenveritas/warung-kasir.git
@@ -28,11 +28,11 @@ npm ci
 npm run dev
 ```
 
-Buka `http://localhost:3000`. Pilih bahasa pada panduan awal, sesuaikan menu dan harga, lalu coba transaksi dengan data contoh sebelum memakai data usaha.
+Open `http://localhost:3000`. Choose a language in the welcome guide, update the menu and prices, and try a sample transaction before entering business data.
 
-Kode aplikasi saat ini tidak memanggil Gemini API; API key tidak diperlukan untuk alur kasir yang tersedia.
+The current application does not call the Gemini API. An API key is not required for the available checkout workflows.
 
-## Build dan pemeriksaan
+## Build and validation
 
 ```sh
 npm run lint
@@ -40,21 +40,21 @@ npm run build
 npm run preview
 ```
 
-`lint` menjalankan pemeriksaan TypeScript. Hasil build tersedia di `dist/`; `preview` melayani hasil tersebut secara lokal. Untuk hosting, unggah isi `dist/` ke layanan static hosting.
+`lint` runs the TypeScript check. The build output is written to `dist/`, and `preview` serves that output locally. To deploy, upload the contents of `dist/` to a static hosting service.
 
-## Penyimpanan data
+## Data storage
 
-Menu, pesanan, dan riwayat tutup kas disimpan di `localStorage` browser pada perangkat dan origin yang digunakan. Transaksi tidak memerlukan panggilan API, tetapi versi ini belum menyediakan service worker untuk menjamin aplikasi dapat dibuka ulang tanpa koneksi.
+Menu items, orders, and register-closing history are saved in the browser's `localStorage` for the current device and origin. Transactions do not require API calls, but this version does not include a service worker to guarantee that the application can be reopened without a connection.
 
-Menghapus data situs, memakai mode privat, atau berpindah browser/origin dapat membuat data tidak tersedia. Belum ada sinkronisasi server maupun ekspor cadangan data. Simpan pencatatan usaha terpisah sebelum mengandalkan aplikasi ini untuk operasional.
+Clearing site data, using private browsing, or switching browsers or origins can make saved data unavailable. Server synchronization and backup export are not implemented. Keep separate business records before relying on the application for daily operations.
 
-## Struktur
+## Project structure
 
-| Lokasi | Isi |
+| Location | Contents |
 | --- | --- |
-| `src/components/` | Kasir, antrean QRIS, pembukuan, menu, restock, dan struk. |
-| `src/hooks/useWarungStore.ts` | State, penyimpanan lokal, transaksi, stok, dan tutup kas. |
-| `src/data/defaultMenu.ts` | Menu contoh dan teks antarmuka dua bahasa. |
-| `src/types/pos.ts` | Tipe data menu, pesanan, dan laporan. |
+| `src/components/` | Register, QRIS queue, bookkeeping, menu, restocking, and receipts. |
+| `src/hooks/useWarungStore.ts` | State, local persistence, transactions, stock, and register closing. |
+| `src/data/defaultMenu.ts` | Sample menu and interface copy in both languages. |
+| `src/types/pos.ts` | Types for menu items, orders, and reports. |
 
-Pertanyaan atau laporan masalah dapat diajukan melalui [Issues](https://github.com/silenveritas/warung-kasir/issues). Sertakan langkah reproduksi dan data contoh, tanpa informasi pelanggan.
+For questions or bug reports, open an [issue](https://github.com/silenveritas/warung-kasir/issues). Include reproduction steps and sample data without customer information.
