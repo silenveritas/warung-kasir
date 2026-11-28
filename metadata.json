@@ -1,0 +1,6 @@
+{
+  "name": "WarungKasir",
+  "description": "Fast, offline-first POS for solo Indonesian warung owners with separate Cash and QRIS bookkeeping and mandatory QRIS verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
